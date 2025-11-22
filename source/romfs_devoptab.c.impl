@@ -28,6 +28,8 @@ typedef struct
 
 static int romfs_open (struct _reent *r, void *fileStruct, const char *ipath, int flags, int mode)
 {
+	(void)mode; // unused
+
 	romfs_file_t *fobj = (romfs_file_t *)fileStruct;
 
 	/* attempt to find the correct node for the path */
@@ -65,12 +67,15 @@ static int romfs_open (struct _reent *r, void *fileStruct, const char *ipath, in
 
 static int romfs_close(struct _reent *r, void *fd)
 {
+	(void)r; // unused
+	(void)fd;
 	/* nothing to do */
 	return 0;
 }
 
 static ssize_t romfs_read(struct _reent *r, void *fd, char *ptr, size_t len)
 {
+	(void)r; // unused
 	romfs_file_t *fobj = (romfs_file_t *)fd;	
 
 	/* reached file's end */
@@ -142,6 +147,7 @@ static off_t romfs_seek(struct _reent *r, void *fd, off_t pos, int dir)
 
 static int romfs_fstat(struct _reent *r, void *fd, struct stat *st)
 {
+	(void)r; // unused
 	romfs_file_t *fobj = (romfs_file_t *)fd;
 
 	/* clear stat structure */
@@ -240,6 +246,7 @@ static DIR_ITER* romfs_diropen(struct _reent *r, DIR_ITER *dirState, const char 
 
 static int romfs_dirreset(struct _reent *r, DIR_ITER *dirState)
 {
+	(void)r; // unused
 	romfs_dir_t* dirobj = (romfs_dir_t*)(dirState->dirStruct);
 
 	/* reset directory iterator to the first entry */
@@ -303,6 +310,8 @@ static int romfs_dirnext(struct _reent *r, DIR_ITER *dirState, char *filename, s
 
 static int romfs_dirclose(struct _reent *r, DIR_ITER *dirState)
 {
+	(void)r; // unused
+	(void)dirState;
 	/* nothing to do */
 	return 0;
 }
