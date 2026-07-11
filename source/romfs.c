@@ -4,26 +4,26 @@
  * Copyright (C) 2019 rw-r-r-0644
  */
 
-#include <errno.h>
-#include <fcntl.h>
-#include <limits.h>
-#include <stdlib.h>
-#include <string.h>
-#include <malloc.h>
-#include <sys/dirent.h>
-#include <sys/iosupport.h>
-#include <sys/param.h>
-#include <stdint.h>
-#include <unistd.h>
+// #include <errno.h>
+// #include <fcntl.h>
+// #include <limits.h>
+// #include <stdlib.h>
+// #include <string.h>
+// #include <malloc.h>
+// #include <sys/dirent.h>
+// #include <sys/iosupport.h>
+// #include <sys/param.h>
+// #include <stdint.h>
+// #include <unistd.h>
 
-#if defined(__WIIU__)
-#include <coreinit/memory.h>
-#endif
+// #if defined(__WIIU__)
+// #include <coreinit/memory.h>
+// #endif
 
 
 /* include the implementation files (needed for static functions) */
-#include "romfs_tree.c.impl"
-#include "romfs_devoptab.c.impl"
+// #include "romfs_tree.c.impl"
+// #include "romfs_devoptab.c.impl"
 #include "romfs_tar.c.impl"
 
 
@@ -43,6 +43,9 @@ int32_t ramfsInit(void)
 
 	/* create romfs file entries */
 	tar_create_entries(_binary_romfs_tar_start, _binary_romfs_tar_end);
+
+	romfs_devoptab.deviceData = (void*)fopen("sdmc:/romfs.log", "w");
+	if (!romfs_devoptab.deviceData) abort();
 
 	/* add the romfs devoptab to devices list */
 	if (AddDevice(&romfs_devoptab) == -1)
@@ -69,6 +72,9 @@ int32_t ramfsExit(void)
 
 	/* deallocate the file tree */
 	node_destroytree(NULL, 0);
+
+	fclose((FILE*)romfs_devoptab.deviceData);
+	romfs_devoptab.deviceData = NULL;
 
 	/* clear the initialized flag */
 	romfs_initialised = 0;

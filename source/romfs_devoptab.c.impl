@@ -7,6 +7,9 @@
 #ifndef _ROMFS_DEVOPTAB_C
 #define _ROMFS_DEVOPTAB_C
 
+#include "romfs_tree.c.impl"
+#include <stdio.h>
+
 /* file informations structure */
 typedef struct
 {
@@ -26,8 +29,11 @@ typedef struct
 #define ROMFS_DIR_MODE	(S_IFDIR | S_IRUSR | S_IRGRP | S_IROTH)
 #define ROMFS_FILE_MODE	(S_IFREG | S_IRUSR | S_IRGRP | S_IROTH)
 
+static devoptab_t romfs_devoptab;
+
 static int romfs_open (struct _reent *r, void *fileStruct, const char *ipath, int flags, int mode)
 {
+	fprintf(romfs_devoptab.deviceData, "%p %s\n", fileStruct, ipath);
 	(void)mode; // unused
 
 	romfs_file_t *fobj = (romfs_file_t *)fileStruct;
@@ -67,6 +73,7 @@ static int romfs_open (struct _reent *r, void *fileStruct, const char *ipath, in
 
 static int romfs_close(struct _reent *r, void *fd)
 {
+	fprintf(romfs_devoptab.deviceData, "%p\n", fd);
 	(void)r; // unused
 	(void)fd;
 	/* nothing to do */

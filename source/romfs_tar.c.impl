@@ -7,6 +7,8 @@
 #ifndef _ROMFS_TAR_C
 #define _ROMFS_TAR_C
 
+#include "romfs_devoptab.c.impl"
+
 /* ustar file header definition */
 typedef struct __attribute__((packed))
 {
